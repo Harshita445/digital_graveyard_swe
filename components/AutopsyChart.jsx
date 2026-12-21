@@ -87,13 +87,17 @@ export default function AutopsyChart({ report }) {
                 key={item.period}
                 style={{
                   flex: 1,
+                  height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
+                  justifyContent: 'flex-end',
                   gap: 4,
                   position: 'relative'
                 }}
               >
+                {/* Bar area: takes the column's free height so bar percentages resolve */}
+                <div style={{ flex: 1, minHeight: 0, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end' }}>
                 {item.isPeak && (
                   <span
                     className="sketch-tag"
@@ -114,7 +118,8 @@ export default function AutopsyChart({ report }) {
                   style={{
                     width: '100%',
                     maxWidth: 48,
-                    height: `${Math.max(heightPct, 8)}%`,
+                    height: `calc((100% - 22px) * ${Math.max(heightPct, 4) / 100})`,
+                    flexShrink: 0,
                     backgroundColor: item.isPeak ? 'var(--color-ink)' : 'rgba(17, 17, 17, 0.7)',
                     border: '1.8px solid var(--color-ink)',
                     borderRadius: '4px 4px 0 0',
@@ -122,6 +127,7 @@ export default function AutopsyChart({ report }) {
                   }}
                   title={`${item.commits} commits by ${item.contributors} contributor(s)`}
                 />
+                </div>
 
                 {/* Period Label */}
                 <span style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'rgba(17, 17, 17, 0.8)', textAlign: 'center', marginTop: 4, whiteSpace: 'nowrap' }}>
